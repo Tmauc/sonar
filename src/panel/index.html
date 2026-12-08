@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sonar</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <style>
+      html, body { font-size: 12.5px; }
+      body { padding: 12px 12px 28px; }
+      button { font-size: 11px; }
+
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .brand-mark { width: 24px; height: 24px; }
+      .brand-text { min-width: 0; }
+      .brand-title { font-size: 14px; font-weight: 650; }
+      .brand-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 3px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 3px;
+        margin-bottom: 12px;
+      }
+      .nav-btn { border: none; background: transparent; color: var(--muted); padding: 5px 3px; border-radius: 6px; font-size: 10.5px; font-weight: 550; justify-content: center; }
+      .nav-btn:hover:not(:disabled) { border: none; color: var(--fg); }
+      .nav-btn[aria-selected='true'] { background: var(--surface-2); color: var(--fg); }
+
+      .hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+      .ring { position: relative; width: 54px; height: 54px; flex-shrink: 0; }
+      .ring svg { width: 54px; height: 54px; transform: rotate(-90deg); }
+      .ring-score { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+      .hero-body { flex: 1; min-width: 0; }
+      .hero-title { font-weight: 600; margin-bottom: 3px; }
+      .hero-desc { font-size: 11.5px; color: var(--muted); }
+
+      .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+      .bento-card { background: var(--surface); border-radius: var(--radius); padding: 10px 11px; text-align: left; flex-direction: column; align-items: stretch; gap: 4px; }
+      .bento-head { display: flex; justify-content: space-between; align-items: center; }
+      .bento-label { font-size: 11px; color: var(--muted); font-weight: 550; }
+      .bento-val { font-size: 20px; font-weight: 700; line-height: 1.15; }
+      .bento-foot { font-size: 10.5px; color: var(--muted); }
+
+      .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 7px; }
+      .sec-title { font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+      .card, .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 10px; }
+      .stack { display: flex; flex-direction: column; gap: 7px; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .row-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+      .item-name { font-size: 12px; font-weight: 600; word-break: break-word; }
+      .item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+      .warn-text { color: var(--warning); }
+      .bar-track { margin-top: 4px; }
+      .quota-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 7px; }
+      .quota-label { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+
+      .alert-card { padding: 9px 10px; }
+      .alert-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+      .alert-detail { font-size: 11px; color: var(--muted); }
+      .actions-row { margin-top: 7px; }
+      .mini-btn { padding: 2px 7px; font-size: 10.5px; border-radius: 5px; }
+
+      .search-box { width: 100%; font-size: 12px; margin-bottom: 7px; }
+      .chip-bar { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+      .chip { padding: 3px 8px; border-radius: 999px; color: var(--muted); }
+      .chip[aria-pressed='true'] { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+      details.repo-drop { margin-top: 5px; }
+      details.repo-drop summary { cursor: pointer; font-size: 11px; color: var(--warning); }
+      .repo-drop-list { margin-top: 5px; padding: 6px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; max-height: 150px; overflow-y: auto; }
+      .repo-drop-item { font-size: 10.5px; color: var(--muted); word-break: break-all; }
+
+      .copy-row { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); }
+      .copy-row:first-of-type { border-top: none; padding-top: 0; }
+      .path-box { margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--surface-2); border-radius: 5px; padding: 4px 6px; }
+      .path-box code { padding: 0; background: none; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .path-box .icon-btn { width: 22px; height: 22px; background: transparent; border-color: transparent; }
+
+      .busy-bar { display: flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: var(--radius-sm); padding: 7px 10px; font-size: 11.5px; margin-bottom: 10px; }
+      .toast { bottom: 10px; left: 12px; right: 12px; text-align: center; font-size: 11.5px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a9 9 0 1 0 9 9" />
+            <path d="M12 7a5 5 0 1 0 5 5" />
+            <path d="M12 12l6-6" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Sonar</div>
+          <div id="sub-meta" class="brand-sub"></div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-matrix" class="primary"></button>
+        <button type="button" id="btn-refresh" class="icon-btn"></button>
+      </div>
+    </header>
+
+    <nav class="nav" id="nav" role="tablist">
+      <button type="button" class="nav-btn" role="tab" data-tab="overview"></button>
+      <button type="button" class="nav-btn" role="tab" data-tab="accounts"></button>
+      <button type="button" class="nav-btn" role="tab" data-tab="mcp"></button>
+      <button type="button" class="nav-btn" role="tab" data-tab="skills"></button>
+      <button type="button" class="nav-btn" role="tab" data-tab="plugins"></button>
+    </nav>
+
+    <div id="busy-bar" class="busy-bar hidden" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="busy-text"></span>
+    </div>
+
+    <main id="content" aria-live="polite"><div class="empty" id="loading-msg"></div></main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module" src="./panel.js"></script>
+  </body>
+</html>

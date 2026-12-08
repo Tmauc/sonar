@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sonar Matrix</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <style>
+      body { padding: 24px 28px 56px; font-size: 13px; }
+      button { font-size: 12px; }
+
+      header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+      h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+      .meta { color: var(--muted); font-size: 12px; }
+
+      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 18px; }
+      .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 15px; }
+      .kpi-label { font-size: 11px; color: var(--muted); font-weight: 550; text-transform: uppercase; letter-spacing: 0.05em; }
+      .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px; }
+      .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+      .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 3px; margin-bottom: 16px; }
+      .tab { border: none; background: transparent; color: var(--muted); border-radius: 6px; padding: 6px 13px; font-weight: 550; }
+      .tab:hover:not(:disabled) { border: none; color: var(--fg); }
+      .tab[aria-selected='true'] { background: var(--surface-2); color: var(--fg); }
+
+      .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+      .toolbar input[type='search'] { min-width: 240px; font-size: 12px; height: 30px; }
+      .toolbar select { font-size: 12px; height: 30px; }
+      .hint { margin-bottom: 10px; }
+
+      .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+      th { background: var(--surface-2); color: var(--muted); font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+      th .prov-ico { margin-right: 4px; }
+      tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 45%, var(--surface)); }
+      tr:last-child td { border-bottom: none; }
+      .center { text-align: center; }
+      .none { color: var(--muted); opacity: 0.45; }
+      .desc { max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .acts { display: flex; gap: 5px; align-items: center; }
+      .bar-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+      .bar-cell .bar-track { width: 84px; height: 6px; }
+
+      .alert-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+      .alert-card { padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+      .alert-card code { font-size: 11.5px; }
+      .toast { bottom: 16px; right: 24px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a9 9 0 1 0 9 9" />
+            <path d="M12 7a5 5 0 1 0 5 5" />
+            <path d="M12 12l6-6" />
+            <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1>Sonar Matrix <span id="guard-badge"></span></h1>
+          <div id="meta" class="meta"></div>
+        </div>
+      </div>
+      <button type="button" id="btn-refresh" class="primary"></button>
+    </header>
+
+    <div id="kpis" class="kpis"></div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" data-tab="mapping"></button>
+      <button type="button" class="tab" role="tab" data-tab="skillmap"></button>
+      <button type="button" class="tab" role="tab" data-tab="mcpMatrix"></button>
+      <button type="button" class="tab" role="tab" data-tab="skillExplorer"></button>
+      <button type="button" class="tab" role="tab" data-tab="accountsQuotas"></button>
+      <button type="button" class="tab" role="tab" data-tab="alerts"></button>
+      <button type="button" class="tab" role="tab" data-tab="plugins"></button>
+    </nav>
+
+    <main id="view" aria-live="polite"></main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module" src="./matrix.js"></script>
+  </body>
+</html>

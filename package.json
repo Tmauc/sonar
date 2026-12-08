@@ -1,0 +1,15 @@
+{
+  "name": "sonar",
+  "private": true,
+  "description": "Type-checking only: Orca loads the plugin sources directly, there is no build step.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "orca plugin test .",
+    "validate": "orca plugin validate ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

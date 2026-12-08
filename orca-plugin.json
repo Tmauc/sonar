@@ -1,0 +1,81 @@
+{
+  "manifestVersion": 2,
+  "id": "sonar",
+  "name": "Sonar",
+  "version": "0.9.0",
+  "description": "Unified radar and guarded control center for Orca accounts, MCP servers, skills, plugins, Pro/Personal scope, and 30-day usage.",
+  "author": {
+    "name": "Tmauc",
+    "url": "https://github.com/Tmauc"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Tmauc/sonar",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "sonar",
+        "title": "Sonar",
+        "icon": {
+          "path": "M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l6-6 M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "src/panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "sonar-matrix",
+        "title": "Sonar Matrix",
+        "extensions": [
+          ".sonar.json"
+        ],
+        "entry": "src/editor/index.html",
+        "priority": "default",
+        "frame": "isolated"
+      }
+    ],
+    "commands": [
+      {
+        "id": "openMatrix",
+        "title": "Sonar: Open Full Matrix"
+      },
+      {
+        "id": "refresh",
+        "title": "Sonar: Refresh Scan"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "sonar-status",
+        "text": "Sonar",
+        "icon": "activity",
+        "tone": "neutral",
+        "tooltip": "Sonar: click to open the full matrix",
+        "command": "openMatrix"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    }
+  ]
+}
