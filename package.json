@@ -3,6 +3,17 @@
   "private": true,
   "description": "Type-checking only: Orca loads the plugin sources directly, there is no build step.",
   "license": "MIT",
+  "packageManager": "pnpm@12.22.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.22.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "test": "orca plugin test .",

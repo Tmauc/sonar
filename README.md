@@ -17,17 +17,19 @@ git clone https://github.com/Tmauc/sonar && cd sonar
 orca plugin dev load .         # or: orca plugin dev watch .  (streams logs and reloads, Ctrl-C unloads)
 ```
 
-Orca asks you to approve the plugin's permissions on first load. For type-checking and tests:
+Orca asks you to approve the plugin's permissions on first load. For type-checking and tests, use Node 26 (exact version in `.nvmrc`) and pnpm 12.22.0. npm is refused, and Node 26 no longer ships corepack, so install pnpm with `npm install -g pnpm@12.22.0`.
 
 ```sh
 pnpm install                   # dev dependencies only: TypeScript and @types/node
 orca plugin types .            # writes Orca's typings to .orca/types (git-ignored)
-npx tsc --noEmit -p .
+pnpm typecheck
 orca plugin test .             # Node tests on temporary HOME fixtures, never your real files
 orca plugin validate .
 ```
 
 With the folder loaded, `orca plugin dev request . sonar.getSnapshot --data '{"force":true}'` runs a scan the way the panel does.
+
+`pnpm-workspace.yaml` holds the install policy: versions must be at least 7 days old, and dependency install scripts are blocked unless listed in `allowBuilds`. For an urgent security fix, add `package@version` under `minimumReleaseAgeExclude` in the PR that bumps it, with a comment giving the date to remove it.
 
 ## Permissions
 
